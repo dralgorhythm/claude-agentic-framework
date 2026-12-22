@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Add entries under Breaking / Added / Changed / Deprecated / Removed / Fixed / Security. scripts/release.sh stamps this section with a version and date at release time. -->
 
+## [6.0.0] - 2026-12-22
+
 ### Breaking
 
 - Eleven skills removed: `architect`, `builder`, `qa-engineer`, `security-auditor`, `ui-ux-designer`, `code-check`, `swarm-plan`, `swarm-execute`, `swarm-review`, `swarm-research` and `swarm-coordination`. In a with-and-without comparison none earned its place; `swarm-plan` came closest, and its record explains the call (`artifacts/evals_v6_retirement.md`). Replacements: `MIGRATION.md`
@@ -34,7 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CLAUDE.md`, `AGENTS.md` and `security.md` cut to what Claude cannot work out by itself
 - `docs/swarm.md` and `docs/commands.md` rewritten around Claude Code's own commands
 - There is no worker cap. Trading spend for time is the user's call
-- `land-the-plane` and `AGENTS.md` Mode B merge instead of rebasing pushed branches
+- `land-the-plane` and `AGENTS.md` merge instead of rebasing pushed branches
 - Follow-up work is proposed in the handoff; tracker issues are created only when the user or the repo's workflow asks
 - `worker-budget-hook.sh` example listens for the `Agent` tool, the current name of `Task`
 
