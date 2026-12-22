@@ -98,11 +98,11 @@ git status   # MUST show "up to date with origin"
 
 ## Related Skills
 
-`testing` (Gates step) · `swarm-coordination` (Mode A vs Mode B)
+`testing` (Gates step)
 
 ## Handoff
 
-- To `/swarm-review`: after landing, for code review on the pushed branch
+- To `/code-review` (built in): after landing, for code review on the pushed branch
 - To issues/task list: for any remaining work discovered during Preflight
 
 $ARGUMENTS

@@ -13,7 +13,7 @@ if ! command -v jq >/dev/null 2>&1; then
 
 [HOOK DEGRADATION]
 jq is not installed — the following guardrails are degraded for this session:
-- Secret detection & file-lock coordination (pre-tool-use-validator.sh): skipped entirely
+- Secret detection (pre-tool-use-validator.sh): skipped entirely
 - Dangerous-command warnings (dangerous-command-guard.sh): skipped entirely
 - Commit quality gate (pre-commit-verification.sh): skipped entirely — commits are not gate-blocked
 - Task-completion quality gate (task-quality-gate.sh): skipped entirely
@@ -30,16 +30,11 @@ SESSION_ID=$(echo "$INPUT" | jq -r '.session_id // empty' 2>/dev/null || true)
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 STATE_DIR="$PROJECT_DIR/.claude/hooks/.state"
-LOCK_DIR="$PROJECT_DIR/.claude/hooks/.locks"
-mkdir -p "$STATE_DIR" "$LOCK_DIR" 2>/dev/null || true
+mkdir -p "$STATE_DIR" 2>/dev/null || true
 
 # Clean up session files older than 24 hours
 find "$STATE_DIR" -name "session_*.json" -type f -mtime +1 -delete 2>/dev/null || true
 
-# Clean stale locks (>5 min old)
-if [ -d "$LOCK_DIR" ]; then
-    find "$LOCK_DIR" -name "*.lock" -mmin +5 -delete 2>/dev/null || true
-fi
 
 # Initialize session tracking
 SESSION_SHORT=$(echo "$SESSION_ID" | cut -c1-8)
@@ -68,8 +63,7 @@ if [ "$ACTIVE_AGENTS" -gt 1 ]; then
 
 [SWARM STATUS]
 - Active agents in project: $ACTIVE_AGENTS
-- Coordinate via the task tracker to avoid conflicts
-- Check file locks before major edits"
+- Coordinate via the task tracker to avoid conflicts"
 fi
 
 # Check for pending work from previous sessions

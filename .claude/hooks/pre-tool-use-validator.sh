@@ -1,6 +1,5 @@
 #!/bin/bash
-# Pre-tool-use validator for swarm consistency
-# Validates file operations to prevent conflicts in multi-agent environments
+# Pre-tool-use validator: protected files, config-write ask-gate, secret scan
 
 INPUT=$(cat)
 
@@ -10,7 +9,6 @@ command -v jq >/dev/null 2>&1 || exit 0
 
 TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // empty' 2>/dev/null || true)
 FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // .tool_input.path // empty' 2>/dev/null || true)
-SESSION_ID=$(echo "$INPUT" | jq -r '.session_id // empty' 2>/dev/null || true)
 
 # detect_secret: shared secret-shape scan for both Write/Edit content (below)
 # and Bash commands that redirect/heredoc content into a file. Sets
@@ -95,31 +93,11 @@ if [ -z "$FILE_PATH" ]; then
 fi
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
-LOCK_DIR="$PROJECT_DIR/.claude/hooks/.locks"
-mkdir -p "$LOCK_DIR"
 
-# Get relative path for lock file naming
 if [[ "$FILE_PATH" == "$PROJECT_DIR"* ]]; then
     REL_PATH="${FILE_PATH#"$PROJECT_DIR"/}"
 else
     REL_PATH="$FILE_PATH"
-fi
-
-# Create safe lock file name
-LOCK_FILE="$LOCK_DIR/$(echo "$REL_PATH" | tr '/' '_').lock"
-
-# Check for concurrent edits (swarm conflict prevention)
-if [ -f "$LOCK_FILE" ]; then
-    LOCK_SESSION=$(jq -r '.session_id // empty' <"$LOCK_FILE" 2>/dev/null || true)
-    LOCK_TIME=$(jq -r '.timestamp // 0' <"$LOCK_FILE" 2>/dev/null || echo 0)
-    [[ "$LOCK_TIME" =~ ^[0-9]+$ ]] || LOCK_TIME=0
-    CURRENT_TIME=$(date +%s)
-
-    # Lock expires after 120 seconds
-    if [ $((CURRENT_TIME - LOCK_TIME)) -lt 120 ] && [ "$LOCK_SESSION" != "$SESSION_ID" ]; then
-        echo "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"File '$REL_PATH' is being edited by another agent. Wait for completion or coordinate via the task tracker.\"}}"
-        exit 0
-    fi
 fi
 
 # Block edits to critical system files
@@ -167,16 +145,5 @@ elif [[ "$TOOL_NAME" == "Write" || "$TOOL_NAME" == "Edit" ]]; then
     fi
 fi
 
-# Acquire lock for this file atomically using mkdir
-LOCK_DIR_ATOMIC="$LOCK_FILE.lock"
-if mkdir "$LOCK_DIR_ATOMIC" 2>/dev/null; then
-    # Successfully acquired lock
-    echo "{\"session_id\": \"$SESSION_ID\", \"timestamp\": $(date +%s), \"tool\": \"$TOOL_NAME\"}" > "$LOCK_FILE"
-    rmdir "$LOCK_DIR_ATOMIC"
-else
-    # Failed to acquire lock - deny instead of proceeding
-    echo "{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Failed to acquire file lock - another agent may be editing this file. Wait and retry.\"}}"
-    exit 0
-fi
 
 exit 0

@@ -32,7 +32,7 @@ For a lighter-weight, in-session install (skills, agents, and hooks only — no 
 /plugin install agentic-framework@agentic-framework
 ```
 
-Skills are namespaced (`/agentic-framework:architect`, not `/architect`). The plugin does **not** ship `.claude/settings.json` permission rules or `.claude/rules/` — those are repo-level and only come from the raw drop-in above. See [README.md — Two ways to adopt](../README.md#two-ways-to-adopt) for the full comparison.
+Commands are namespaced (`/agentic-framework:tailor`, not `/tailor`). The plugin does **not** ship `.claude/settings.json` permission rules or `.claude/rules/` — those are repo-level and only come from the raw drop-in above. See [README.md — Two ways to adopt](../README.md#two-ways-to-adopt) for the full comparison.
 
 Plugin content updates at each tagged release — run `/plugin update` to pull the latest; after updating, check `MIGRATION.md` for breaking changes.
 
@@ -54,16 +54,16 @@ claude
 
 Then try:
 ```
-/architect hello
+/tailor detect
 ```
 
-You should see Claude adopt the Architect command.
+Claude should report your stack, with the file it read each fact from.
 
 ## Next Steps
 
 1. **Edit CLAUDE.md** — Add your build commands (`npm test`, etc.)
 2. **Edit `.claude/rules/tech-strategy.md`** — Configure your tech stack
-3. **Try the workflow** — `/architect my-feature` then `/builder` then `/swarm-review`
+3. **Try the workflow**: `/plan my feature`, build it, `/code-review`, then `/land-the-plane`
 4. **Check artifacts/** — Your ADRs and design docs appear here
 
 Upgrading? Check CHANGELOG.md and MIGRATION.md.

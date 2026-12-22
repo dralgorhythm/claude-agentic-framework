@@ -7,13 +7,12 @@ Hooks run automatically at key points in Claude Code's lifecycle.
 | Hook | Event | Purpose |
 |------|-------|---------|
 | `session-start-loader.sh` | SessionStart | Load session context, detect active swarm agents, process handoffs, cleanup stale sessions |
-| `pre-tool-use-validator.sh` | PreToolUse | File locking, secret detection (Write/Edit + Bash redirects/heredocs), protected file enforcement, config-write ask-gate |
+| `pre-tool-use-validator.sh` | PreToolUse | Secret detection (Write/Edit + Bash redirects/heredocs), protected file enforcement, config-write ask-gate |
 | `dangerous-command-guard.sh` | PreToolUse (Bash) | Guard against dangerous shell commands (force push, rm -rf, etc.) |
 | `pre-push-main-blocker.sh` | PreToolUse (Bash) | Block direct pushes to main/master branch |
 | `pre-commit-verification.sh` | PreToolUse (Bash) | Runs detected quality gates before `git commit`; blocks on failure, asks on timeout |
 | `task-quality-gate.sh` | TaskCompleted | Runs the same detected quality gates at task-completion time; blocks (exit 2) on failure, non-blocking on timeout |
-| `post-tool-use-tracker.sh` | PostToolUse | Track file changes |
-| `stop-validator.sh` | Stop | Release file locks, cleanup session state, warn about uncommitted/unpushed work and unprocessed `scratchpad/corrections.log` entries |
+| `stop-validator.sh` | Stop | Clean up session state, warn about uncommitted/unpushed work and unprocessed `scratchpad/corrections.log` entries |
 | `subagent-stop-validator.sh` | SubagentStop | Log swarm worker completion |
 | `post-edit-lint.sh` | PostToolUse | Auto-format after edits; surfaces only unfixable issues |
 | `branch-pr-discipline.sh` | PreToolUse (Bash) | Warn-only branch/PR hygiene checks |
@@ -21,14 +20,6 @@ Hooks run automatically at key points in Claude Code's lifecycle.
 **Optional examples**: Skills are discovered natively (no hook required — see [docs/skills.md](skills.md#how-skills-activate)). Teams that want deterministic, keyword-based skill activation instead can opt into [docs/examples/skill-activation-hook.sh](examples/skill-activation-hook.sh); it is dependency-free and disabled by default.
 
 ## Key Capabilities
-
-### File Locking (pre-tool-use-validator.sh)
-
-Prevents concurrent file edits in multi-agent swarm environments:
-- Atomic lock acquisition via `mkdir` (race-condition safe)
-- Lock auto-expires after 120 seconds
-- Session-based: locks are tied to the session that created them
-- Automatic release on session stop
 
 ### Secret Detection (pre-tool-use-validator.sh)
 
@@ -98,7 +89,6 @@ Enforces trunk-based development by blocking pushes to main/master:
 - Auto-cleans stale sessions older than 24 hours
 - Warns about uncommitted changes on session stop
 - Warns about unpushed commits too, remote-aware: ahead-of-upstream count (with the push command) or `git push -u` guidance when no upstream is configured — silent in repos with no `git remote` configured at all
-- Releases file locks before exit
 
 ## Creating a Hook
 
@@ -168,7 +158,6 @@ For PreToolUse hooks, return a permission decision:
 | Directory | Purpose | Gitignored |
 |-----------|---------|------------|
 | `.claude/hooks/.state/` | Session tracking files | Yes |
-| `.claude/hooks/.locks/` | File lock files | Yes |
 
 ## Tips
 
@@ -198,7 +187,7 @@ See `.claude/rules/security.md` for the full ladder and rationale. In short: not
 
 "Fails open" used to also mean "fails silently." `session-start-loader.sh` now checks for `jq` before anything else and, when it's absent, prints a `[HOOK DEGRADATION]` block at session start naming exactly what's degraded instead of just skipping quietly:
 
-- Secret detection & file-lock coordination (`pre-tool-use-validator.sh`)
+- Secret detection (`pre-tool-use-validator.sh`)
 - Dangerous-command warnings (`dangerous-command-guard.sh`)
 - Commit quality gate (`pre-commit-verification.sh`) — commits are not gate-blocked without `jq`
 - Task-completion quality gate (`task-quality-gate.sh`)

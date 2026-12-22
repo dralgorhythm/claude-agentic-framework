@@ -9,13 +9,15 @@ Three product-planning artifacts, one skill: PR-FAQ, PRD, and execution roadmap.
 
 ## Which Artifact, When
 
-| Artifact | Gate (see `swarm-plan`'s Artifact Requirements tiers) | Answers |
+| Artifact | Gate | Answers |
 |----------|--------------------------------------------------------|---------|
 | PR-FAQ | Vision gate — Large Feature (2+ weeks) | Is this worth building, and for whom? |
 | PRD | Requirements gate — Medium Feature (1-2 weeks) and up | What exactly are we building, and what's out? |
 | Roadmap | Phased delivery plan — any multi-phase rollout | In what order, by whom, with what checkpoints? |
 
 A Large Feature typically needs all three, in that order: PR-FAQ validates the vision before the PRD locks requirements, and the roadmap sequences delivery once requirements are stable. A Medium Feature usually starts at PRD. Don't produce an artifact the tier doesn't call for.
+
+Below those sizes: work of 1-3 days needs a plan at most, a one-sentence change needs only a PR description, and a Large Feature adds an ADR per key decision.
 
 ## PR-FAQ Essentials
 

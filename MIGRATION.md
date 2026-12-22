@@ -333,3 +333,48 @@ This is a deliberate doctrine change, not an oversight — see `artifacts/adr_de
 **Action required:** if you previously pasted a pack's `ci-gates.yml` block into your own workflow, re-paste it (or add the one new audit step by hand) to pick up the gate — these are exemplars, not live includes, so nothing updates automatically in an already-copied file.
 
 <!-- Future migration notes appended here. -->
+
+## Migrating to v6
+
+v6 removes what Claude Code now does itself. The gates, permission rules, stack packs, `/land-the-plane` and `/tailor` stay.
+
+### Use instead
+
+| Removed | Use |
+|---|---|
+| `/swarm-plan` | `/plan`. If several agents will build it, say "for parallel subagents": in testing, those words were what brought back the per-task checks and parallel order |
+| `/swarm-execute`, `swarm-coordination` | `/batch`, or "split this across parallel subagents". Merge rules live in `AGENTS.md`, worker rules in `docs/swarm.md` |
+| `/swarm-review` | `/code-review`, plus `/security-review` for sensitive changes |
+| `/code-check` | `/simplify`, or ask for a duplication and dead-code audit |
+| `/swarm-research`, `worker-research` | `/deep-research` |
+| `/architect` | Ask for the design. `designing-systems` and `writing-adrs` still load by themselves |
+| `/builder` | Ask for the change. `worker-builder` is unchanged |
+| `/qa-engineer` | Ask for the tests. `testing` still loads by itself |
+| `/security-auditor` | `/security-review`. `threat-modeling` still loads by itself |
+| `/ui-ux-designer` | Ask for the design |
+| Sequential Thinking MCP server | Nothing. The model's own thinking covers it |
+| File locks | One owner per file, and a worktree per builder |
+| `post-tool-use-tracker.sh` | `git status`, `git diff` |
+
+### Steps
+
+**Plugin:** update it. Nothing else to do.
+
+**Copied into your project:** commit first, then pick one.
+
+- *You have not customized `.claude/`:* re-run the init script and answer yes to `.claude/`, `.mcp.json` and `AGENTS.md`. Yes **deletes and replaces the whole folder**, including your own additions and `settings.local.json`. Answering no leaves you on the old hooks, whose commit gate does not block before v5.0.1.
+- *You have customized it:* copy `hooks/`, `skills/`, `agents/` and `templates/` from this repo's `.claude/` over yours, merge `.claude/rules/`, `.claude/settings.json`, `.mcp.json` and `AGENTS.md` by hand, then delete the retired pieces:
+
+  ```bash
+  cd .claude
+  rm -rf skills/{architect,builder,qa-engineer,security-auditor,ui-ux-designer} \
+    skills/{code-check,swarm-plan,swarm-execute,swarm-review,swarm-research} \
+    skills/operations/swarm-coordination agents/worker-research.md \
+    hooks/post-tool-use-tracker.sh hooks/.locks hooks/.file-tracker.log
+  ```
+
+  In `settings.json`, remove the `post-tool-use-tracker.sh` hook entry, or every edit reports a missing script.
+
+Either way, search your own docs, prompts and CI for the removed names.
+
+To keep a removed skill, copy its folder from the `v5.0.0` tag into your project.

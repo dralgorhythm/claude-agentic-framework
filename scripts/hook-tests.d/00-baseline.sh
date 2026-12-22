@@ -6,9 +6,9 @@
 # behaviors does so deliberately, by editing the case here, not by accident.
 # Add new behavior in a new NN-name.sh file alongside this one.
 
-# A throwaway CLAUDE_PROJECT_DIR isolates state-file/lock-file hooks
+# A throwaway CLAUDE_PROJECT_DIR isolates state-file hooks
 # (pre-commit-verification, stop-validator, pre-tool-use-validator all read
-# or write .claude/hooks/.state or .locks under it) from this repo's own,
+# or write .claude/hooks/.state under it) from this repo's own,
 # genuinely-dirty-during-development working tree.
 _fresh_dir() { mktemp -d "${TMPDIR:-/tmp}/hook-test-fixture.XXXXXX"; }
 

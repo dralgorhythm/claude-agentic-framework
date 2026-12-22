@@ -18,19 +18,7 @@ fi
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 STATE_DIR="$PROJECT_DIR/.claude/hooks/.state"
-LOCK_DIR="$PROJECT_DIR/.claude/hooks/.locks"
 SESSION_SHORT=$(echo "$SESSION_ID" | cut -c1-8)
-
-# Release any file locks held by this session
-if [ -d "$LOCK_DIR" ]; then
-    for lock_file in "$LOCK_DIR"/*.lock; do
-        [ -f "$lock_file" ] || continue
-        LOCK_SESSION=$(jq -r '.session_id // empty' <"$lock_file" 2>/dev/null || true)
-        if [ "$LOCK_SESSION" = "$SESSION_ID" ]; then
-            rm -f "$lock_file"
-        fi
-    done
-fi
 
 # Clean up session state
 rm -f "$STATE_DIR/session_$SESSION_SHORT.json"

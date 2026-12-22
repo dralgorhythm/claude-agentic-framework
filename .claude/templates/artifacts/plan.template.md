@@ -4,7 +4,7 @@
 Implementation Plan
 Filename: artifacts/plan_[task].md
 Owner: Engineering
-Handoff to: Engineering (implementation), /code-check (review), /swarm-review (audit)
+Handoff to: Engineering (implementation), /code-review, /simplify (review)
 Related Skills: testing
 -->
 

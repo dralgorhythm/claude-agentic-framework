@@ -77,26 +77,17 @@ Two-tier convention:
 
 ## Commands
 
-| Command | Role | Use |
-|---------|------|-----|
-| `/architect` | Principal Architect | System design, ADRs |
-| `/builder` | Software Engineer | Implementation, debugging, testing |
-| `/qa-engineer` | QA Engineer | Test strategy, E2E, accessibility |
-| `/security-auditor` | Security Auditor | Threat modeling, audits |
-| `/ui-ux-designer` | UI/UX Designer | Interface design, a11y |
-| `/code-check` | Codebase Auditor | SOLID, DRY, consistency audits |
-| `/land-the-plane` | Finish-Line Protocol | Gates, commit, push, verified handoff |
-| `/tailor` | Configuration Tailor | Stack detection → proposed golden paths, review steering, prunes |
-| `/swarm-plan` | Planning Orchestrator | Parallel exploration, decomposition |
-| `/swarm-execute` | Execution Orchestrator | Parallel workers, quality gates |
-| `/swarm-review` | Adversarial Reviewer | Multi-perspective code review |
-| `/swarm-research` | Research Orchestrator | Deep investigation, technology evaluation |
+| Command | Use |
+|---------|-----|
+| `/land-the-plane` | Gates, commit, push, verified handoff |
+| `/tailor` | Detect the stack, propose golden paths, review steering and prunes |
+
+For planning, parallel work, review and research, use the built-ins: `/plan`, `/batch`, `/code-review`, `/security-review`, `/simplify`, `/deep-research`.
 
 ## MCP Tools
 
 | Tool | Use For |
 |------|---------|
-| Sequential Thinking | Complex analysis, trade-off evaluation |
 | Chrome DevTools | Browser testing, performance profiling |
 | Context7 | Library documentation lookup |
 | Filesystem | File system operations beyond workspace |

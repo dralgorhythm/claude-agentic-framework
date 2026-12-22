@@ -27,7 +27,7 @@ Work through `resources/postmortem.template.md` section by section — reference
 ## Handoffs
 
 - Follow-up work → a GitHub Issue (or `ISSUES.md`) per action item, plus an entry on the orchestrator's native task list — not one bundled issue for the whole postmortem.
-- Systemic fixes that need design work, not just a ticket → `/swarm-plan`.
+- Systemic fixes that need design work, not just a ticket → plan mode (`/plan`).
 - Link each action item's Tracking Issue column to the issue, and the issue back to the postmortem artifact path — a handoff isn't done until it's verifiable in both directions.
 
 ## Resources
@@ -36,4 +36,4 @@ Work through `resources/postmortem.template.md` section by section — reference
 
 ## Related Skills
 
-`testing`, `swarm-coordination`
+`testing`
