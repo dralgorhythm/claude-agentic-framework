@@ -17,6 +17,7 @@ mkdir -p "$P/.claude-plugin" "$P/hooks" scratchpad
 cp .claude/rules/house.md "$P/"
 cp -r scripts/house-eval/cases "$P/evals"
 echo '{"name":"house-style","version":"0.0.0","description":"house.md, loaded at session start"}' > "$P/.claude-plugin/plugin.json"
+# shellcheck disable=SC2016  # Claude Code expands the variable, not this script
 echo '{"hooks":{"SessionStart":[{"hooks":[{"type":"command","command":"cat \"${CLAUDE_PLUGIN_ROOT}/house.md\""}]}]}}' > "$P/hooks/hooks.json"
 claude plugin eval "$P" --trust-plugin --no-publish --threshold 0 --concurrency 4 \
   --output-dir "$PWD/scratchpad/house-eval" "$@"
