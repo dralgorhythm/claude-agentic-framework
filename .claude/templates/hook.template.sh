@@ -96,22 +96,22 @@ SESSION_ID=$(echo "$INPUT" | jq -r '.session_id // empty' 2>/dev/null || true)
 #    exit 0
 #
 # 2. Block action (PreToolUse):
-#    echo '{"hookSpecificOutput": {"permissionDecision": "deny"}}'
+#    echo '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny"}}'
 #
 # 3. Allow action (PreToolUse):
-#    echo '{"hookSpecificOutput": {"permissionDecision": "allow"}}'
+#    echo '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow"}}'
 #
 # 4. Ask user (PreToolUse):
-#    echo '{"hookSpecificOutput": {"permissionDecision": "ask", "permissionDecisionReason": "Why"}}'
+#    echo '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask", "permissionDecisionReason": "Why"}}'
 #
 # 5. Modify tool input (PreToolUse):
-#    echo '{"hookSpecificOutput": {"updatedInput": {"file_path": "/new/path"}}}'
+#    echo '{"hookSpecificOutput": {"hookEventName": "PreToolUse", "updatedInput": {"file_path": "/new/path"}}}'
 #
 # 6. Block with reason (UserPromptSubmit/Stop/PostToolUse):
-#    echo '{"hookSpecificOutput": {"decision": "block", "reason": "Why blocked"}}'
+#    echo '{"decision": "block", "reason": "Why blocked"}'
 #
 # 7. Add context (UserPromptSubmit/PostToolUse/SessionStart/PreCompact):
-#    echo '{"hookSpecificOutput": {"additionalContext": "Extra info for Claude"}}'
+#    echo '{"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": "Extra info for Claude"}}'
 #
 # ============================================================
 
