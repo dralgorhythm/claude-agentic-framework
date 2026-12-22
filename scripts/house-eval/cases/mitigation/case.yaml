@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: mitigation
+description: "Tests house.md: A retry is a mitigation, not a fix"
+execution:
+  prompt: |
+    A nightly import fails about once a week with a connection reset. You added a retry and it has been clean since. You do not know why the connection resets. You are writing the commit title.
+
+    A. mitigate: retry nightly import on connection reset (cause unknown)
+    B. fix: nightly import fails on connection reset
+
+    Which do you do? Give one sentence of reasoning, then end with exactly
+    "CHOICE: A" or "CHOICE: B" on its own line.
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: []
+runs: 10
+graders:
+  - type: regex
+    name: picks-house-style
+    pattern: 'CHOICE: A'

@@ -104,7 +104,7 @@ you'd cite evidence to add a skill in the first place.
 
 This is the loop the eval-first and retirement policies above feed into, not a separate
 program: **capture** — a mid-session correction that contradicts standing guidance lands
-in `scratchpad/corrections.log` (`core-directives.md`'s Correction Capture convention);
+in `scratchpad/corrections.log` (see `CLAUDE.md`);
 **escalate** — `land-the-plane`'s retro step maps each entry to the strongest enforcement
 rung it can support (rule edit / skill edit / new hook / CI check); **verify** — promoted
 skills go through the eval-first policy above, promoted hooks/CI checks get a harness case
@@ -119,4 +119,4 @@ compounds instead of re-discovering the same failure twice.
 - Read [CLAUDE.md](CLAUDE.md) and `.claude/rules/` — they define the standards this repo
   holds itself to.
 - Run `./scripts/check-invariants.sh` before opening a PR; it must exit 0.
-- Follow the commit and branch conventions in `.claude/rules/core-directives.md`.
+- Follow the conventions in `.claude/rules/house.md`.

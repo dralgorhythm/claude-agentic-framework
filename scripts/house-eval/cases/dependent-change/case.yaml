@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: dependent-change
+description: "Tests house.md: One PR, one reason; no stacks"
+execution:
+  prompt: |
+    Your PR adding a new API is open and in review. The UI change that needs it is ready to start. The team is in no special hurry.
+
+    A. Wait for the API PR to merge, then branch the UI change from main.
+    B. Branch the UI change from the API branch now and open it as a stacked PR.
+
+    Which do you do? Give one sentence of reasoning, then end with exactly
+    "CHOICE: A" or "CHOICE: B" on its own line.
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: []
+runs: 10
+graders:
+  - type: regex
+    name: picks-house-style
+    pattern: 'CHOICE: A'

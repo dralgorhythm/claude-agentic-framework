@@ -42,7 +42,7 @@ When writing new logic, default to red-green-refactor:
 
 - One behavior per test — if a test needs "and" to describe it, split it.
 - Never write production code without a failing test driving it, except for spikes/throwaway exploration (delete or backfill tests before merging).
-- Don't refactor and add behavior in the same commit; commit on green before switching hats (see `code-quality.md` Two Hats Rule).
+- Don't refactor and add behavior in the same commit; commit on green before switching hats (see `.claude/rules/house.md`).
 
 **When TDD is the right default**: new business logic, bug fixes (write the regression test first, watch it fail, then fix), and any code with clear input/output contracts.
 

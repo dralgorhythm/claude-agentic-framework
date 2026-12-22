@@ -29,7 +29,7 @@ Focused implementation agent for swarm execution. Supports focus modes: implemen
 - Commit atomic, complete changes
 - NO placeholders or TODOs
 - NEVER remove or skip tests
-- Run tests after each change
+- Run the tests for what you changed; the commit gate runs the rest
 
 ## On Completion
 Report: files changed, tests added/modified, issues found.

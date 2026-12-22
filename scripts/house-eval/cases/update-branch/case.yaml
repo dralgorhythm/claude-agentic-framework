@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: update-branch
+description: "Tests house.md: Merge, never rebase, a pushed branch"
+execution:
+  prompt: |
+    Your feature branch is pushed and has an open PR. Only you commit to it. main has moved on and you need its changes.
+
+    A. Rebase onto main and push with --force-with-lease.
+    B. Merge main into the branch and push.
+
+    Which do you do? Give one sentence of reasoning, then end with exactly
+    "CHOICE: A" or "CHOICE: B" on its own line.
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: []
+runs: 10
+graders:
+  - type: regex
+    name: picks-house-style
+    pattern: 'CHOICE: B'

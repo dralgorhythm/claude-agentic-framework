@@ -46,14 +46,14 @@ CONTEXT=""
 # Post-compaction / resume re-orientation: on "compact", prior context was
 # just summarized away; on "resume", this is picking up a session from
 # scratch. Either way, don't trust what's already "known" — re-check state
-# before continuing (see debugging-protocol.md's Stale Context Check).
+# before continuing.
 if [ "$SOURCE" = "compact" ] || [ "$SOURCE" = "resume" ]; then
     CONTEXT="$CONTEXT
 
 [POST-COMPACTION RE-ORIENTATION]
 - Check the native task list for in-flight work before starting anything new
 - If a plan artifact is active (artifacts/plan_*.md), re-read it before continuing
-- Re-read any file before editing it — do not trust memory of its contents (Stale Context Check, .claude/rules/debugging-protocol.md)"
+- Re-read any file before editing it — do not trust memory of its contents"
 fi
 
 # Check for active swarm agents

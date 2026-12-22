@@ -10,13 +10,12 @@ metadata:
 # Land the Plane - Finish-Line Protocol
 
 Turn "the code works" into "the work is shipped." This is the user-invocable
-form of AGENTS.md's "Landing the Plane" → Mode B protocol (non-isolated
-agents and sessions). Run it whenever `$ARGUMENTS` names a scope or branch
+form of AGENTS.md's "Landing the Plane" for everyone except isolated workers. Run it whenever `$ARGUMENTS` names a scope or branch
 that is ready to close out. Work is NOT complete until the push is verified.
 
 Isolated worktree workers (agent frontmatter declares `isolation: worktree`)
-use Mode A instead — commit on the assigned branch and report to the
-orchestrator, do not push. See AGENTS.md; do not apply this skill there.
+commit on the assigned branch and report to the
+orchestrator instead; they do not push. See AGENTS.md; do not apply this skill there.
 
 ## 1. Preflight — Inventory, Don't Sweep
 
@@ -31,8 +30,9 @@ orchestrator, do not push. See AGENTS.md; do not apply this skill there.
 
 ## 2. Gates — Never Commit Red
 
-- Run the project's full quality gates per `.claude/rules/code-quality.md`:
-  tests, linter, type checker, build.
+- The commit hook runs the project's tests, linter and type checker. Do not
+  run them by hand first. If this repo has no hook, run them once.
+- Run the build if the change could break it; the hook does not.
 - A failing gate STOPS the landing. Fix the failure, or explicitly hand it
   off (issue + task-list entry) — never commit past a red gate.
 - See Failure Branches below for the exact stop condition.

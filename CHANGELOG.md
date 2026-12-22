@@ -15,13 +15,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Agent `worker-research` removed. Use `/deep-research`
 - File locks removed. One owner per file and a worktree per builder prevent the same collisions, without refusing an edit because another session touched the file in the last two minutes
 - `sequential-thinking` MCP server and `post-tool-use-tracker.sh` removed
+- Rules `code-quality.md`, `core-directives.md`, `debugging-protocol.md` and `agent-constraints.md` removed. Claude already knows the textbook parts; the opinions moved to `house.md`
+- Prose telling Claude to run every gate before a commit removed. The commit hook already runs them, so the work was done twice. The hook is unchanged
 
 ### Added
 
+- `.claude/rules/house.md`: only the calls where good engineers disagree, and which way this repo goes
+- `scripts/house-eval/`: runs five of those choices with and without `house.md`, using `claude plugin eval`, so a line that changes nothing can be deleted
 - `scripts/live-check/`: runs the real, latest Claude Code against this repo's settings with a scripted model, weekly and on every hook change. It fails if a commit with red tests gets through. It passes here and fails on v5.0.0, which had that bug
+
+### Fixed
+
+- Claude Code never loaded `AGENTS.md`, because it skips that file when a `CLAUDE.md` exists. `CLAUDE.md` now imports it
+- `review-steering` said local `/code-review` ignores `REVIEW.md`. It reads the copy on the default branch
 
 ### Changed
 
+- `CLAUDE.md`, `AGENTS.md` and `security.md` cut to what Claude cannot work out by itself
 - `docs/swarm.md` and `docs/commands.md` rewritten around Claude Code's own commands
 - There is no worker cap. Trading spend for time is the user's call
 - `land-the-plane` and `AGENTS.md` Mode B merge instead of rebasing pushed branches

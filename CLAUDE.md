@@ -1,6 +1,8 @@
 # Claude Agentic Framework
 
-Drop-in framework for optimized Claude Code workflows with specialized commands and reusable skills.
+Drop-in framework for Claude Code: quality gates, safety hooks, permission rules and a small set of skills.
+
+@AGENTS.md
 
 ## Quick Reference
 
@@ -9,71 +11,27 @@ Drop-in framework for optimized Claude Code workflows with specialized commands 
 # npm run build | pytest | cargo test | go test ./...
 ```
 
-## Core Principles
+Opinions live in `.claude/rules/house.md`, technology choices in `tech-strategy.md`, security in `security.md`. All three load every session.
 
-These seven principles distill every rule, skill, and standard in this framework. Follow them and everything else follows.
+## Artifacts
 
-### 1. Understand First
-Read before writing; grep before creating; verify APIs via docs before assuming training data is current.
+Planning docs go in `./artifacts/`. Sizes and when to skip them: the `planning-artifacts` skill.
 
-### 2. Prove It Works
-Write tests first, run quality gates (tests, linter, types, build) before every commit, and add a regression test for every bug fix.
+| Type | Pattern |
+|------|---------|
+| Vision | `pr_faq_[feature].md` |
+| Requirements | `prd_[feature].md` |
+| Architecture | `adr_[topic].md` |
+| System Design | `system_design_[component].md` |
+| Design | `design_spec_[component].md` |
+| Roadmap | `roadmap_[project].md` |
+| Plan | `plan_[task].md` |
+| Security Audit | `security_audit_[date].md` |
+| Post-Mortem | `postmortem_[incident-id].md` |
 
-### 3. Keep It Safe
-No secrets in code, validate all input, use parameterized queries, apply least privilege, and flag vulnerabilities immediately.
+## Corrections
 
-### 4. Keep It Simple
-Single responsibility, no premature abstraction, delete dead code, avoid `any` types, fix warnings before committing.
-
-### 5. Don't Repeat Yourself
-Check `.claude/skills/` before generating ad-hoc solutions; maintain a single source of truth for business logic.
-
-### 6. Ship It
-Work on a branch, commit iteratively, and push to remote — work isn't done until `git push` succeeds.
-
-### 7. Leave a Trail
-Artifacts in `./artifacts/`, track work with the native task list and issues, document decisions in ADRs, name things clearly.
-
-Full details in `.claude/rules/` (auto-loaded).
-
-## Tech Stack
-
-Defined in `.claude/rules/tech-strategy.md` — auto-loaded for every session.
-
-## Workflow
-
-**Branching**: Trunk-based — short-lived branches off `main`, every PR independently mergeable back to `main` (no stacked chains, no integration branches). Never commit directly to `main`.
-
-**Planning flow**: PR-FAQ → PRD → ADR → Design Spec → Plan → Implementation Tasks — ceremony scales with scope (see `core-directives.md` Rule 6): skip phases a change genuinely doesn't need.
-
-**Artifacts**: All planning docs stored in `./artifacts/`:
-
-| Type | Pattern | Example |
-|------|---------|---------|
-| Vision | `pr_faq_[feature].md` | `pr_faq_user_auth.md` |
-| Requirements | `prd_[feature].md` | `prd_user_auth.md` |
-| Architecture | `adr_[topic].md` | `adr_database_choice.md` |
-| System Design | `system_design_[component].md` | `system_design_api.md` |
-| Design | `design_spec_[component].md` | `design_spec_login_form.md` |
-| Roadmap | `roadmap_[project].md` | `roadmap_mvp.md` |
-| Plan | `plan_[task].md` | `plan_api_refactor.md` |
-| Security Audit | `security_audit_[date].md` | `security_audit_2025-01.md` |
-| Post-Mortem | `postmortem_[incident-id].md` | `postmortem_inc-2025-001.md` |
-
-## Task Tracking
-
-Two-tier convention:
-
-1. **Durable record**: GitHub Issues (or a committed `ISSUES.md` for repos without a tracker).
-2. **In-flight work**: Claude Code's native task list, owned by the orchestrator — workers receive focused prompts and return results; they do not share mutable state.
-3. **Handoffs**: artifact references under `./artifacts/`.
-
-## Working Directories
-
-| Directory | Purpose | Lifecycle |
-|-----------|---------|-----------|
-| `./artifacts/` | Durable documents (plans, ADRs, PRDs, design specs) | Committed to repo |
-| `./scratchpad/` | Ephemeral working notes, exploration output, draft content | Gitignored, disposable |
+When the user corrects a standing rule or skill ("no, we don't do X here"), append one line to `scratchpad/corrections.log`: `YYYY-MM-DD | <correction> | <rules/<file> | skill:<name> | none-yet>`. Not for ordinary task instructions. `/land-the-plane` promotes the entries.
 
 ## Commands
 
@@ -91,7 +49,3 @@ For planning, parallel work, review and research, use the built-ins: `/plan`, `/
 | Chrome DevTools | Browser testing, performance profiling |
 | Context7 | Library documentation lookup |
 | Filesystem | File system operations beyond workspace |
-
-## Skills
-
-Check `.claude/skills/` before ad-hoc generation. Skills are discovered natively: Claude Code loads every skill's name and description at startup and pulls in the full `SKILL.md` body automatically when the description matches what you're doing — no registry file, no hook.

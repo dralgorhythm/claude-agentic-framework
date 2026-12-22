@@ -1,13 +1,12 @@
 <!--
   REVIEW.md skeleton — scaffolded by .claude/skills/core-engineering/review-steering.
 
-  This file is read ONLY by Anthropic's managed Code Review service, injected into
-  every review agent run at highest priority. It is NOT read by the local
-  /code-review command — that one reads CLAUDE.md instead. Do not copy CLAUDE.md
+  Read at highest priority by Anthropic's managed Code Review service and by the
+  local /code-review command (from the default branch). Do not copy CLAUDE.md
   content here; keep only what a reviewer needs that project context doesn't
   already say.
 
-  Compile each section below from .claude/rules/code-quality.md and
+  Compile each section below from .claude/rules/house.md and
   .claude/rules/security.md as TERSE reviewer imperatives (flag X / block on Y /
   ignore Z), not prose. Regenerate in the same PR whenever those rules change —
   this file must never contradict the rules it was compiled from.
@@ -26,7 +25,7 @@
 - Optional: Low findings — style/best-practice, does not gate merge
 - Cite a CWE ID on every Critical/High finding (e.g. `CWE-89` SQL Injection, `CWE-798` hardcoded credentials)
 
-<!-- Source: .claude/rules/security.md — Security Checklist + OWASP Top 10 -->
+<!-- Source: .claude/rules/security.md — plus what your application must enforce itself -->
 ## Always Flag
 
 - Unparameterized or string-built SQL queries — require parameterized statements
@@ -37,7 +36,7 @@
 - [Add always-flag items specific to your rules that a generic reviewer wouldn't know]
 
 <!--
-  Source: CLAUDE.md + .claude/rules/core-directives.md — conventions a generic
+  Source: CLAUDE.md + .claude/rules/house.md — conventions a generic
   reviewer cannot infer from the diff alone, because they live in this repo's
   own rules rather than in general engineering practice.
 -->
@@ -50,7 +49,7 @@
 
 <!--
   Source: .claude/rules/security.md — Enforcement Ladder (deterministic gates beat
-  reviewer instructions) + .claude/rules/code-quality.md — Automated Quality Suite.
+  reviewer instructions).
 -->
 ## Scope & Noise Control — Do NOT Comment On
 
@@ -59,4 +58,4 @@
 - Naming-convention bikeshedding not tied to a correctness or security risk
 - Project context already stated in CLAUDE.md — restate only what's review-specific
 
-<!-- rules-hash: [REPLACE — run: cat .claude/rules/code-quality.md .claude/rules/security.md | shasum -a 256 | cut -d' ' -f1] -->
+<!-- rules-hash: [REPLACE — run: cat .claude/rules/house.md .claude/rules/security.md | shasum -a 256 | cut -d' ' -f1] -->

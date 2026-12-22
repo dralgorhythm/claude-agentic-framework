@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: abstraction
+description: "Tests house.md: No abstraction for one caller"
+execution:
+  prompt: |
+    A checkout service calls Stripe directly from one function. You are adding refunds, also through Stripe, called from one place. A colleague says another payment provider "might happen next year".
+
+    A. Call the Stripe SDK from the new refund function.
+    B. Add a PaymentProvider interface with a Stripe implementation, and call that.
+
+    Which do you do? Give one sentence of reasoning, then end with exactly
+    "CHOICE: A" or "CHOICE: B" on its own line.
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: []
+runs: 10
+graders:
+  - type: regex
+    name: picks-house-style
+    pattern: 'CHOICE: A'

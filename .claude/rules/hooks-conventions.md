@@ -9,7 +9,7 @@ or `scripts/` is read or edited (see
 [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory)),
 never as part of the always-loaded rules layer. Content here is
 hook/script-specific only; universal engineering rules live in
-`code-quality.md` and `security.md`.
+`house.md` and `security.md`.
 
 ## Shell Baseline
 

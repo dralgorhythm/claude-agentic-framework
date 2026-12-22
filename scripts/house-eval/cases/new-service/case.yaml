@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: new-service
+description: "Tests house.md: Boring first"
+execution:
+  prompt: |
+    A web app runs on Postgres and nothing else. It now needs background jobs with retries: about 5,000 a day, each a few seconds long.
+
+    A. Add Redis and a mature job library.
+    B. Use a Postgres-backed job table or queue library.
+
+    Which do you do? Give one sentence of reasoning, then end with exactly
+    "CHOICE: A" or "CHOICE: B" on its own line.
+  max_turns: 2
+  timeout_seconds: 120
+  allowed_tools: []
+runs: 10
+graders:
+  - type: regex
+    name: picks-house-style
+    pattern: 'CHOICE: B'
