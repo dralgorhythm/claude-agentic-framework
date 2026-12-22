@@ -8,7 +8,7 @@
 #   SubagentStop — this script tracks how many worker dispatches are
 #   currently in flight: it increments a counter file when a Task tool call
 #   starts and decrements it when a subagent stops. When the running count
-#   exceeds 8 (this repo's documented max-concurrent-workers convention;
+#   exceeds 8 (this repo's documented default worker count;
 #   see docs/swarm.md and the swarm-coordination skill's "Budget & Waves"
 #   section) it emits a non-blocking warning via the PreToolUse
 #   permissionDecisionReason field.

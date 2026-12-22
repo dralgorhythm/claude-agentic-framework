@@ -113,8 +113,8 @@ Link dependencies with `TaskUpdate` (addBlockedBy): Task 2 gets Task 1 added to 
 
 - Launch multiple explorers for broad searches
 - Use worker-architect for decisions, worker-builder for execution
-- Parallelize independent tasks (max 8 concurrent workers)
-- For large dispatch batches, declare a token/wave ceiling up front — see `swarm-coordination`'s Budget & Waves section
+- Parallelize independent tasks (8 concurrent workers is the default; go wider when the user asks for speed)
+- If the user set a token/wave ceiling, honor it — see `swarm-coordination`'s Budget & Waves section
 - Keep worker prompts under 500 tokens for fast startup
 
 ## Constraints
@@ -134,7 +134,7 @@ Every planning session MUST produce:
 1. Artifact(s) in `./artifacts/` following naming conventions
 2. Tasks (via `TaskCreate`) for all implementation work, each with acceptance criteria
 3. Dependency graph showing task order (via `blockedBy`)
-4. Handoff summary for /execute command
+4. Handoff summary for `/swarm-execute`
 
 ## Product Planning
 

@@ -91,8 +91,8 @@ Multi-agent commands that fan work out across parallel workers:
 | Command | What It Does |
 |---------|-------------|
 | `/swarm-plan` | Launches 3-6 explorer agents to research patterns, dependencies, and constraints — produces a decomposed plan |
-| `/swarm-execute` | Picks up planned work, fans out across builder agents (up to 8 parallel), each running quality gates |
-| `/swarm-review` | Launches 5 parallel reviewers (security, performance, architecture, tests, quality) — run 2-3 times |
+| `/swarm-execute` | Picks up planned work, fans out across builder agents (8 parallel by default), each running quality gates |
+| `/swarm-review` | Routes depth by risk tier: one reviewer for low risk, six parallel perspectives for high (security, performance, architecture, tests, quality, scope) |
 | `/swarm-research` | Deep multi-source investigation with verification tiers |
 
 All 12 workflow skills — `/architect`, `/builder`, `/qa-engineer`, `/security-auditor`, `/ui-ux-designer`, `/code-check`, `/land-the-plane`, `/tailor`, `/swarm-plan`, `/swarm-execute`, `/swarm-review`, and `/swarm-research` — carry `disable-model-invocation: true`: only a user typing the slash name can invoke them. The four role skills (`/architect`, `/qa-engineer`, `/security-auditor`, `/ui-ux-designer`) are user-invoked entry points: `/architect` delegates methodology to the always-on `designing-systems` and `writing-adrs` library skills, and the others carry their procedures inline or lean on the always-loaded rules (`security.md`, `debugging-protocol.md`) — so gating them costs nothing that auto-discovery needed.

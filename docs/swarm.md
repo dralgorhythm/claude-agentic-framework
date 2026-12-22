@@ -103,7 +103,7 @@ Research output delivery layers a framework protocol on top of the platform defa
 ## Tips
 
 - Use Haiku for read-only tasks (faster, cheaper)
-- Max 8 concurrent workers
+- 8 concurrent workers is the default; go wider when the user asks for speed
 - Don't have workers spawn workers (single-level only)
 - Keep worker prompts under 500 tokens for fast startup
 - Right-size tasks to roughly 200-400 changed LOC or 15-45 minutes of focused work — review effectiveness collapses beyond ~400 LOC (SmartBear/Cisco)

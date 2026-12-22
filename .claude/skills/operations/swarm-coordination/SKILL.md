@@ -101,8 +101,8 @@ For independent features:
 
 **Cost circuit-breaker only**: this bounds runaway spend after the fact. It does not detect step-repetition or looping — that is a different failure mode, out of scope here.
 
-- Orchestrators declare a token/wave ceiling when dispatching a batch of workers — set the ceiling before launch, not after
-- On hitting the ceiling: stop dispatching, report spend so far and the remaining work, and ask the user before continuing
+- **Opt-in**: a ceiling applies only when the user or project sets one. Trading spend for time is the user's call; once they ask for speed or a swarm, do not re-ask about cost or worker count
+- With a ceiling set: on hitting it, stop dispatching, report spend so far and the remaining work, and ask the user before continuing
 - Dispatched task titles carry a `[Wave N/M]` prefix (e.g., `[Wave 1/3] Explore auth patterns`) so spend and progress can be attributed to a wave at a glance
 
 ## State Files
@@ -142,7 +142,7 @@ find .claude/hooks/.locks -mmin +5 -delete
 ### Recovery from Conflict
 
 1. Save current work to a new branch
-2. Sync with main: `git fetch && git rebase origin/main`
+2. Sync with main: `git fetch && git merge origin/main`
 3. Resolve conflicts file by file
 4. Update the native task list and durable issue record to reflect current state
 5. Continue work

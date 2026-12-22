@@ -41,12 +41,12 @@ Three failure cases and how the orchestrator recovers from each:
 
 **When ending a work session**, complete ALL steps below. Work is NOT complete until `git push` succeeds.
 
-1. **File issues for remaining work** — create tracker issues for anything that needs follow-up
+1. **List remaining work** — propose follow-ups in the handoff; create tracker issues only when the user or the repo's workflow asks for them
 2. **Run quality gates** (if code changed) — tests, linter, type checker, build
 3. **Update issue status** — close finished work, update in-progress items
 4. **Push to remote** — this is mandatory:
    ```bash
-   git pull --rebase
+   git pull --no-rebase
    git push
    git status  # MUST show "up to date with origin"
    ```
