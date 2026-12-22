@@ -101,6 +101,13 @@ run_case() {
     *)
       reason="unrecognized expectation '$expectation'" ;;
   esac
+  # Contract: Claude Code discards hookSpecificOutput that lacks hookEventName
+  # ("missing required field") and lets the call through, so a deny without it
+  # blocks nothing. Checked on every case, whatever its expectation.
+  if printf '%s' "$out" | grep -q '"hookSpecificOutput"' &&
+     ! printf '%s' "$out" | grep -qE '"hookEventName"[[:space:]]*:[[:space:]]*"[A-Za-z]+"'; then
+    ok=1; reason="hookSpecificOutput without hookEventName: Claude Code ignores this output"
+  fi
   reason="${reason:-exit=$rc output=$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-200) stderr=$(printf '%s' "$err" | tr '\n' ' ' | cut -c1-200)}"
   report "$name" "$ok" "$reason"
 }

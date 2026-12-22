@@ -37,6 +37,18 @@ if ! echo "$COMMAND" | grep -qE '\bgit\s+commit\b'; then
 fi
 
 STATE_DIR="$PROJECT_DIR/.claude/hooks/.state"
+
+# A swarm worker commits from its own worktree, but CLAUDE_PROJECT_DIR stays on
+# the main checkout; only the payload's cwd follows the worker. Gate the tree
+# being committed, and keep its stamp and logs apart from other workers'.
+CWD=$(echo "$INPUT" | jq -r '.cwd // empty' 2>/dev/null || true)
+CWD_ROOT=$(git -C "${CWD:-$PROJECT_DIR}" rev-parse --show-toplevel 2>/dev/null || true)
+PROJECT_ROOT=$(git -C "$PROJECT_DIR" rev-parse --show-toplevel 2>/dev/null || true)
+if [ -n "$CWD_ROOT" ] && [ -n "$PROJECT_ROOT" ] && [ "$CWD_ROOT" != "$PROJECT_ROOT" ]; then
+    PROJECT_DIR="$CWD_ROOT/$(git -C "$PROJECT_DIR" rev-parse --show-prefix 2>/dev/null)"
+    PROJECT_DIR="${PROJECT_DIR%/}"
+    STATE_DIR="$STATE_DIR/$(basename "$CWD_ROOT")"
+fi
 mkdir -p "$STATE_DIR"
 STAMP_FILE="$STATE_DIR/commit-verified"
 
@@ -46,6 +58,7 @@ if [ "${CLAUDE_SKIP_GATE_HOOK:-}" = "1" ]; then
     cat << EOF
 {
   "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
     "additionalContext": "[GATE HOOK SKIPPED] CLAUDE_SKIP_GATE_HOOK=1 is set — quality gates were NOT run for this commit. Unset it to restore enforcement."
   }
 }
@@ -88,6 +101,7 @@ if [ "${#GATE_LABELS[@]}" -eq 0 ]; then
     cat << EOF
 {
   "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
     "additionalContext": "
 ---
 [PRE-COMMIT VERIFICATION REQUIRED]
@@ -162,6 +176,7 @@ if [ -n "$TIMED_OUT_LABEL" ]; then
     cat << EOF
 {
   "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
     "permissionDecision": "ask",
     "permissionDecisionReason": "Quality gate '$TIMED_OUT_LABEL' exceeded its ${GATE_TIMEOUT}s budget and was stopped — gates did not finish, so nothing was verified either way. Run them manually before committing; no evidence stamp was written."
   }
@@ -174,6 +189,7 @@ if [ -n "$FAILED_LABEL" ]; then
     cat << EOF
 {
   "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
     "permissionDecision": "deny",
     "permissionDecisionReason": "Quality gate '$FAILED_LABEL' failed. See $FAILED_LOG for details. Do not delete or weaken tests to force a pass — fix the issue or ask the user."
   }

@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Add entries under Breaking / Added / Changed / Deprecated / Removed / Fixed / Security. scripts/release.sh stamps this section with a version and date at release time. -->
 
+### Fixed
+
+- `pre-commit-verification.sh` never blocked a commit on current Claude Code: its output lacked `hookEventName`, so Claude Code discarded every deny and ask. Reproduced and fixed against 2.1.355. **After updating, commits with failing gates are refused**; `CLAUDE_SKIP_GATE_HOOK=1` still turns the gate off. `hook.template.sh` taught the same mistake and is corrected
+- The commit gate checked the main checkout when a swarm worker committed from its own worktree. It now checks the worktree, so install the project's dependencies there first
+- Plugin installs gave the commit gate 5 seconds instead of 300, and never registered the Bash secret scan or the task gate. `hooks/hooks.json` now matches `settings.json`
+- Swarm task tracking and the `TaskCompleted` gate went quiet on newer models, where Claude Code no longer offers its task tools by default. `settings.json` turns them back on with `CLAUDE_CODE_ENABLE_TODO_TOOLS`. A plugin install cannot set this; export it yourself
+- Swarm workers branched from the remote default branch, not the feature branch they merge back into (`worktree.baseRef` is now `head`)
+- `settings.json` held comment strings and `Write(path)` rules that Claude Code skips or never matches. The matching `Edit(path)` rules were already there, so protection is unchanged
+
+### Added
+
+- Hook tests fail on any `hookSpecificOutput` Claude Code would discard. New invariants: `hooks-sync` and `permission-rules`
+
 ## [5.0.0] - 2026-07-24
 
 ### Added

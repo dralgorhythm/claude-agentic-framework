@@ -33,8 +33,13 @@
           },
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/pre-commit-verification.sh\"",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/pre-tool-use-validator.sh\"",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/pre-commit-verification.sh\"",
+            "timeout": 300
           },
           {
             "type": "command",
@@ -84,6 +89,17 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/subagent-stop-validator.sh\"",
             "timeout": 5
+          }
+        ]
+      }
+    ],
+    "TaskCompleted": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/task-quality-gate.sh\"",
+            "timeout": 120
           }
         ]
       }

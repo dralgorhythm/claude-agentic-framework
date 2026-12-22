@@ -246,6 +246,29 @@ while IFS= read -r f; do
 done < <(git ls-files ':(glob).claude/rules/*.md')
 report rules-lines "$([ "$rules_total" -le 500 ]; echo $?)" "always-loaded rules total ${rules_total} lines (budget 500; paths:-scoped files excluded)"
 
+# 24. hooks-sync: the plugin's hooks.json registers the same hooks, matchers and
+#     timeouts as settings.json. They are two hand-kept copies; the commit gate
+#     once shipped with 300s in one and 5s in the other.
+if command -v python3 >/dev/null 2>&1; then
+  drift=$(python3 - <<'PYEOF'
+import json
+def load(path):
+    return {(event, group.get('matcher', ''), hook['command'].strip('"').rsplit('/', 1)[-1], hook.get('timeout'))
+            for event, groups in json.load(open(path))['hooks'].items()
+            for group in groups for hook in group['hooks']}
+print(' '.join(':'.join(map(str, h)) for h in sorted(load('.claude/settings.json') ^ load('hooks/hooks.json'), key=str)))
+PYEOF
+)
+  report hooks-sync "$([ -z "$drift" ]; echo $?)" "settings.json and hooks/hooks.json differ: $drift"
+else
+  report hooks-sync 0 "(no python3 — skipped)"
+fi
+
+# 25. permission-rules: no entry Claude Code skips or never matches. It has no
+#     comment syntax here, and path rules only work as Read(...) or Edit(...).
+bad=$(grep -nE '^[[:space:]]*"(//|(Write|NotebookEdit|MultiEdit|Glob|Grep)\([^*)])' .claude/settings.json | cut -d: -f1 | tr '\n' ' ')
+report permission-rules "$([ -z "$bad" ]; echo $?)" "rules that do nothing, settings.json lines: $bad"
+
 # 23. review-freshness: a tracked REVIEW.md's rules-hash footer must match the current
 #     .claude/rules/code-quality.md + security.md content (review-steering's generation
 #     step 8 stamps this footer). No tracked REVIEW.md -> skip cleanly via the existing
