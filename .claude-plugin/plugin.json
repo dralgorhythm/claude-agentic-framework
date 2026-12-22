@@ -1,7 +1,7 @@
 {
   "name": "agentic-framework",
   "displayName": "Claude Agentic Framework",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "description": "Drop-in Claude Code framework: quality gates and guardrail hooks, tiered worker agents, and a small set of eval-gated skills.",
   "author": {
     "name": "dralgorhythm"
