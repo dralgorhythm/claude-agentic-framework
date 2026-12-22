@@ -2,29 +2,9 @@
 
 How work flows between commands and agents.
 
-## Command Handoff Chain
+## Between sessions and workers
 
-```
-/architect        →  artifacts/adr_*.md, system_design_*.md
-       ↓
-/builder          →  Code + tests
-       ↓
-/swarm-review     →  Feedback → back to /builder if needed
-```
-
-Each command reads the previous artifacts and builds on them.
-
-## Swarm Orchestration Handoffs
-
-```
-/swarm-plan       →  artifacts/plan_*.md + native task list entries
-       ↓
-/swarm-execute    →  Parallel workers implement tasks
-       ↓
-/swarm-review     →  Multi-perspective review (2-3x loop)
-       ↓
-PR creation       →  gh pr create
-```
+Hand over a file, not a chat. Plans, ADRs and specs live in `./artifacts/`; name the exact path in the prompt, PR or issue.
 
 ## Worker Completion
 
@@ -54,7 +34,7 @@ Continue: implement pagination for /users
 See artifacts/plan_users_api.md for the remaining task breakdown.
 ```
 
-The orchestrator tracks dependencies between tasks directly in the native task list; workers discover available work from the orchestrator's assignment, not by polling shared state.
+The orchestrator tracks dependencies between tasks directly in the native task list; workers take what they are assigned and do not poll shared state.
 
 ---
 

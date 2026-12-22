@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
 #
 # worker-budget-hook.sh — illustrative concurrent-worker counter
-# (PreToolUse on Task + SubagentStop)
+# (PreToolUse on Agent + SubagentStop)
 #
 # WHAT IT DOES
-#   Registered twice — once on PreToolUse (matcher: "Task") and once on
+#   Registered twice — once on PreToolUse (matcher: "Agent") and once on
 #   SubagentStop — this script tracks how many worker dispatches are
-#   currently in flight: it increments a counter file when a Task tool call
+#   currently in flight: it increments a counter file when an Agent tool call
 #   starts and decrements it when a subagent stops. When the running count
-#   exceeds 8 (this repo's documented default worker count;
-#   see docs/swarm.md and the swarm-coordination skill's "Budget & Waves"
-#   section) it emits a non-blocking warning via the PreToolUse
-#   permissionDecisionReason field.
+#   exceeds 8 (an example threshold; pick your own) it emits a non-blocking
+#   warning via the PreToolUse permissionDecisionReason field.
 #
 # WHAT IT IS NOT
-#   A token/spend tracker. The "Budget & Waves" convention this script
-#   illustrates is a COST circuit-breaker — a token/wave ceiling declared
-#   by the orchestrator at dispatch time. This script only approximates
+#   A token/spend tracker. This script only approximates
 #   one input to that judgment call (how many workers are simultaneously
 #   in flight). It does not read token usage, and it does not detect
 #   step-repetition or looping.
@@ -38,7 +34,7 @@
 #     "hooks": {
 #       "PreToolUse": [
 #         {
-#           "matcher": "Task",
+#           "matcher": "Agent",
 #           "hooks": [{"type": "command", "command": "$CLAUDE_PROJECT_DIR/docs/examples/worker-budget-hook.sh", "timeout": 5}]
 #         }
 #       ],
@@ -97,12 +93,12 @@ case "$count" in ''|*[!0-9]*) count=0 ;; esac
 case "$event" in
   PreToolUse)
     tool="$(extract_field tool_name)"
-    [ "$tool" = "Task" ] || exit 0
+    [ "$tool" = "Agent" ] || exit 0
     count=$((count + 1))
     printf '%s\n' "$count" > "$counter_file" 2>/dev/null
     if [ "$count" -gt "$max_concurrent" ]; then
         cat <<EOF
-{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow", "permissionDecisionReason": "worker-budget-hook: $count Task dispatches in flight, past the documented max of $max_concurrent — consider stopping to report spend and remaining work before dispatching more (see swarm-coordination's Budget & Waves section)"}}
+{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow", "permissionDecisionReason": "worker-budget-hook: $count workers in flight, past your threshold of $max_concurrent"}}
 EOF
     fi
     ;;

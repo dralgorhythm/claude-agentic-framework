@@ -1,47 +1,35 @@
 # Commands
 
-Commands are expert modes invoked via slash commands (e.g., `/architect`), defined as skills under `.claude/skills/<name>/SKILL.md`.
+This framework adds two commands. Everything else it used to provide is now built into Claude Code.
 
-## Quick Reference
+## Ours
 
-| Command | Role | Creates |
-|---------|------|---------|
-| `/architect` | System design | ADRs, system design docs |
-| `/builder` | Implementation | Code, tests |
-| `/qa-engineer` | Testing | Test plans, test suites |
-| `/security-auditor` | Security | Audits, threat models |
-| `/ui-ux-designer` | Interface design | Design specs, wireframes |
-| `/code-check` | Codebase audit | SOLID/DRY violations, health report |
-| `/land-the-plane` | Finish-line protocol | Gated commit, verified push, clean handoff |
-| `/tailor` | Configuration tailor | Stack fingerprint, proposed tech-strategy fill, REVIEW.md draft, prune list |
-| `/swarm-plan` | Planning orchestrator | Parallel exploration, task decomposition |
-| `/swarm-execute` | Execution orchestrator | Parallel workers, quality gates |
-| `/swarm-review` | Adversarial reviewer | Multi-perspective code review |
-| `/swarm-research` | Research orchestrator | Deep investigation, technology evaluation |
+| Command | Use |
+|---------|-----|
+| `/land-the-plane` | Gates, commit, push, verified handoff |
+| `/tailor` | Detect the stack, propose golden paths, review steering and prunes |
 
-## Usage
+Plugin installs prefix them: `/agentic-framework:land-the-plane`.
 
-Just use the command with your task:
+## Built in
 
-```
-/builder fix the caching bug
-/architect design the payment system
-/security-auditor payment system
-```
+| For | Use |
+|---|---|
+| Planning before code | `/plan` |
+| Splitting a large change across parallel workers | `/batch` |
+| Finding bugs in a diff, branch or PR | `/code-review` |
+| Security review of a branch | `/security-review` |
+| Duplication, simplification, efficiency | `/simplify` |
+| Seeing the change work in the running app | `/verify` |
+| Multi-source research with citations | `/deep-research` |
 
-Or chain them for a workflow:
+Claude Code's own list is authoritative: type `/` in a session.
 
-```
-/architect user auth           # writes design
-/builder                       # reads design, implements
-/swarm-review                  # reviews code
-```
+## Why so few
 
-## How Handoffs Work
+v5 shipped eleven more. In a with-and-without comparison none earned its place, so v6 removed them. Method and scores: [evals_v6_retirement.md](../artifacts/evals_v6_retirement.md). What to use instead: [MIGRATION.md](../MIGRATION.md#migrating-to-v6).
 
-Each command reads the previous artifacts and builds on them. See [handoffs.md](handoffs.md).
-
-## Creating Your Own
+## Creating your own
 
 See [customization.md](customization.md#adding-a-command-style-skill).
 

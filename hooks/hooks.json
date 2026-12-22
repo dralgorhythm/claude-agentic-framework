@@ -60,11 +60,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post-tool-use-tracker.sh\"",
-            "timeout": 5
-          },
-          {
-            "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/.claude/hooks/post-edit-lint.sh\"",
             "timeout": 10
           }

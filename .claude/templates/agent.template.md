@@ -10,7 +10,7 @@ tools: Read, Grep, Glob
 ---
 
 <!--
-Agents are lightweight swarm workers spawned via the Task tool.
+Agents are lightweight swarm workers spawned via the Agent tool.
 Canonical field order: name, description, permissionMode, model, maxTurns,
 [isolation], tools, [skills] — see the shipped agents in .claude/agents/.
 
@@ -22,7 +22,7 @@ Required fields:
   - maxTurns: positive integer turn bound — REQUIRED; CI (agent-maxturns)
     fails without it. Shipped values, sized from observed runs with headroom:
     worker-explorer 30, worker-architect 40, worker-reviewer 60,
-    worker-research 80, worker-builder 90. Start near 30 for read-only
+    worker-builder 90. Start near 30 for read-only
     workers and raise only from observed ceiling hits.
 
 Recommended fields:

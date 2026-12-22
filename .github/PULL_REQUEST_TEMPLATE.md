@@ -1,7 +1,7 @@
 <!--
 Fill every section below — it's the provenance receipt for this change.
-See .claude/skills/land-the-plane/SKILL.md (finish-line protocol) and
-.claude/skills/swarm-review/SKILL.md (review depth routes off Risk Tier).
+See .claude/skills/land-the-plane/SKILL.md (finish-line protocol); the reviewer picks
+review depth from the Risk Tier.
 -->
 
 ## Summary

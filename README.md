@@ -1,6 +1,6 @@
 # Claude Agentic Framework
 
-A drop-in template for Claude Code projects. Adds coordinated multi-agent swarms, specialized workflow skills, a lean core of reusable library skills, and safety hooks — all configured through a single install command.
+A drop-in template for Claude Code projects. Adds quality gates that block bad commits, safety hooks and permission rules, tuned worker agents, and a small set of skills that each had to beat plain Claude or encode a house rule. One install command.
 
 ## Two ways to adopt
 
@@ -31,7 +31,7 @@ The script prompts before overwriting any existing files. To pull in framework u
 
 1. **Edit `CLAUDE.md`** — Add your build/test commands and project context
 2. **Edit `.claude/rules/tech-strategy.md`** — Configure your tech stack (this is required — the framework enforces whatever you put here)
-3. Start Claude Code and try: `/architect hello`
+3. Start Claude Code and try: `/tailor detect`
 
 ### (b) Plugin install — skills, agents, and hooks only
 
@@ -42,9 +42,9 @@ Install directly inside a Claude Code session, no cloning required:
 /plugin install agentic-framework@agentic-framework
 ```
 
-This gets you the skills, the five worker agents, and the guardrail hooks, wired up automatically. It does **not** replace cloning the repo — it's a lighter-weight path with real gaps:
+This gets you the skills, the four worker agents, and the guardrail hooks, wired up automatically. It does **not** replace cloning the repo — it's a lighter-weight path with real gaps:
 
-- **Skills are namespaced.** Invoke them as `/agentic-framework:architect`, `/agentic-framework:builder`, etc., not the bare `/architect` names used in the raw drop-in.
+- **Skills are namespaced.** Invoke them as `/agentic-framework:tailor` and so on, not the bare `/tailor` names used in the raw drop-in.
 - **No `.claude/settings.json` permission rules ship with the plugin.** The `permissions.deny` guards for secrets, `.env*`, and other sensitive paths are repo-level configuration — a plugin install will not add them to your project. You get the hooks that warn/guard, but not the deny-layer enforcement described above.
 - **No `.claude/rules/` ship with the plugin.** `tech-strategy.md`, `security.md`, `core-directives.md`, `agent-constraints.md`, and `code-quality.md` are repo-level files, not plugin content — they won't appear in your project via plugin install.
 - **Plugin agents ignore `permissionMode` frontmatter.** Any per-agent permission mode set in an agent's frontmatter is not honored when the agent is loaded as a plugin agent.
@@ -67,69 +67,55 @@ Three findings anchor the design, dated because the evidence base moves:
 
 - **Speed and stability correlate — they don't trade off.** Forsgren, Humble & Kim's *Accelerate* (2018) found this, and DORA's 2025 State of DevOps Report replicated it: teams that ship fast are also the teams whose systems stay stable. Under that model, quality gates (tests, linting, type checks, review) are throughput enablers, not a tax on speed — which is why this framework treats them as non-negotiable rather than optional.
 - **AI amplifies whatever engineering discipline already exists.** DORA's 2025 report found AI adoption alone doesn't predict outcomes; it magnifies the discipline — or its absence — that was already there. This framework's rules, skills, and quality gates exist to give that amplification something good to amplify.
-- **The anti-pattern this framework designs against**: big-batch, under-reviewed AI changesets. It's the mechanism DORA, GitClear, and the emerging agent-generated-PR research all converge on independently — large, unreviewed diffs are where speed and stability actually start trading off. Swarm orchestration's small-task decomposition and mandatory multi-perspective review exist specifically to keep AI-authored changes out of that failure mode.
+- **The anti-pattern this framework designs against**: big-batch, under-reviewed AI changesets. It's the mechanism DORA, GitClear, and the emerging agent-generated-PR research all converge on independently — large, unreviewed diffs are where speed and stability actually start trading off. The commit gate, one-owner-per-file workers and independently mergeable PRs exist to keep AI-authored changes out of that failure mode.
 
 ## What You Get
 
 ### Commands
 
-Single-agent expert modes, invoked via slash commands, backed by skills in `.claude/skills/`:
+| Command | Use |
+|---------|-----|
+| `/land-the-plane` | Gates, commit, push, verified handoff |
+| `/tailor` | Detect the stack, propose golden paths, review steering and prunes |
 
-| Command | Role |
-|---------|------|
-| `/architect` | System design, ADRs |
-| `/builder` | Implementation, debugging, testing |
-| `/qa-engineer` | Test strategy, E2E, accessibility |
-| `/security-auditor` | Threat modeling, security audits |
-| `/ui-ux-designer` | Interface design, visual assets |
-| `/code-check` | SOLID, DRY, consistency audit |
+For the rest, Claude Code now has its own, and this framework stays out of the way:
 
-### Swarm Orchestrators
+| For | Use |
+|---|---|
+| Planning before code | `/plan` |
+| Splitting a large change across parallel workers | `/batch` |
+| Finding bugs in a diff, branch or PR | `/code-review` |
+| Security review of a branch | `/security-review` |
+| Duplication, simplification, efficiency | `/simplify` |
+| Seeing the change work in the running app | `/verify` |
+| Multi-source research with citations | `/deep-research` |
 
-Multi-agent commands that fan work out across parallel workers:
-
-| Command | What It Does |
-|---------|-------------|
-| `/swarm-plan` | Launches 3-6 explorer agents to research patterns, dependencies, and constraints — produces a decomposed plan |
-| `/swarm-execute` | Picks up planned work, fans out across builder agents (8 parallel by default), each running quality gates |
-| `/swarm-review` | Routes depth by risk tier: one reviewer for low risk, six parallel perspectives for high (security, performance, architecture, tests, quality, scope) |
-| `/swarm-research` | Deep multi-source investigation with verification tiers |
-
-All 12 workflow skills — `/architect`, `/builder`, `/qa-engineer`, `/security-auditor`, `/ui-ux-designer`, `/code-check`, `/land-the-plane`, `/tailor`, `/swarm-plan`, `/swarm-execute`, `/swarm-review`, and `/swarm-research` — carry `disable-model-invocation: true`: only a user typing the slash name can invoke them. The four role skills (`/architect`, `/qa-engineer`, `/security-auditor`, `/ui-ux-designer`) are user-invoked entry points: `/architect` delegates methodology to the always-on `designing-systems` and `writing-adrs` library skills, and the others carry their procedures inline or lean on the always-loaded rules (`security.md`, `debugging-protocol.md`) — so gating them costs nothing that auto-discovery needed.
-
-### The Full Cycle
-
-```
-/architect <feature>  →  /swarm-plan  →  /swarm-execute  →  /swarm-review (2-3x)  →  PR
-```
-
-One agent thinks. Many agents build. Many agents review.
+v5 shipped eleven more commands and skills. Tested against plain Claude, none earned its place, so v6 removed them: [evidence](artifacts/evals_v6_retirement.md), [what to use instead](MIGRATION.md#migrating-to-v6).
 
 ### Workers
 
-Five specialized agent types tuned for cost and capability:
+Four agent types tuned for cost and capability:
 
 | Worker | Use |
 |--------|-----|
 | `worker-explorer` | Fast codebase search, web research, dependency mapping |
 | `worker-builder` | Implementation, testing, refactoring |
 | `worker-reviewer` | Code review, security analysis |
-| `worker-research` | Deep multi-source investigation |
 | `worker-architect` | Complex design decisions, ADRs |
 
 Model tiers are pinned in each agent's frontmatter (`.claude/agents/`) — that is the single source of truth.
 
 ### Skills
 
-9 library skills across 5 categories — discovered natively from each skill's description, no hook or registry required:
+8 library skills across 5 categories — discovered natively from each skill's description, no hook or registry required:
 
 **Architecture** · **Core Engineering** · **Operations** · **Product** · **Security**
 
-A deliberately lean catalog: high-value, single-responsibility skills that don't duplicate what the model already knows, from `designing-systems` and `testing` to `swarm-coordination` and `threat-modeling`. Generic-knowledge skills (API textbook patterns, OWASP lists, WCAG tables) were retired in the 2026-07 rationalization after base-model evals showed current models produce that content unaided — evidence in [artifacts/evals_catalog_rationalization.md](artifacts/evals_catalog_rationalization.md). See [docs/skills.md](docs/skills.md) for the full list.
+A deliberately lean catalog: high-value, single-responsibility skills that don't duplicate what the model already knows, such as `designing-systems`, `testing` and `threat-modeling`. Generic-knowledge skills (API textbook patterns, OWASP lists, WCAG tables) were retired in the 2026-07 rationalization after base-model evals showed current models produce that content unaided — evidence in [artifacts/evals_catalog_rationalization.md](artifacts/evals_catalog_rationalization.md). See [docs/skills.md](docs/skills.md) for the full list.
 
 Catalog size is a defended design decision, not an oversight. Every skill's name and description loads into every session's context regardless of relevance, and the skill-listing context budget is shared across *everything* an adopter has installed — this framework's skills plus their own. Growing the catalog without discipline degrades discovery for every skill sharing that budget, including ones this repo didn't add. New skill proposals go through CONTRIBUTING.md's eval-first bar, not "this seems useful."
 
-Measured 2026-07: after gating the 12 workflow skills (`disable-model-invocation: true`), only the 9 library skills are ungated and auto-discoverable, at roughly ~0.9k tokens of always-loaded listing — against a ~2k-token listing budget on 200K-context sessions (~10k on 1M-context sessions). Separately, CLAUDE.md (104 lines) plus `.claude/rules/` (409 lines) run roughly ~5k tokens of always-loaded instructions — a different budget line item from the skill listing. Both numbers move as the platform and catalog change; run `/doctor` to check for dropped or truncated skill descriptions and `/context` to see live context-window consumption on your own setup rather than trusting a static figure.
+Run `/doctor` to check for dropped or truncated descriptions and `/context` to see what your own setup loads.
 
 ### Safety Hooks
 
@@ -137,19 +123,18 @@ Pre-configured hooks that run automatically:
 
 - **Secret detection** — blocks commits containing API keys, tokens, private keys
 - **Protected files** — prevents accidental modification of `.env`, `.mcp.json`
+- **Commit gate** — runs your project's tests, linter and type checks before `git commit`, and refuses the commit if one fails
 - **Push blocking** — stops direct pushes to `main`/`master`
 - **Dangerous command guard** — warns on `rm -rf`, force push, `terraform destroy`
-- **File locking** — prevents concurrent edits in multi-agent swarms
 
 What ships enabled: format, warn, and guard hooks, all fail-soft (a missing `jq` or unparseable input skips the check rather than blocking). Secret-bearing paths and destructive commands are denied at the permission layer (`permissions.deny`), not just warned about by a hook. See [docs/hooks.md#security-model](docs/hooks.md#security-model) for what hooks can and cannot guarantee.
 
 ### MCP Servers
 
-Four servers pre-configured in `.mcp.json`:
+Three servers pre-configured in `.mcp.json`:
 
 | Server | Purpose |
 |--------|---------|
-| Sequential Thinking | Structured multi-step reasoning |
 | Chrome DevTools | Browser testing, performance profiling |
 | Context7 | Up-to-date library documentation |
 | Filesystem | File operations beyond workspace |
@@ -171,7 +156,7 @@ See [docs/customization.md](docs/customization.md) for details.
 ## Docs
 
 - [Getting started](docs/getting-started.md)
-- [Multi-agent swarms](docs/swarm.md)
+- [Parallel workers](docs/swarm.md)
 - [Commands](docs/commands.md)
 - [Skills reference](docs/skills.md)
 - [MCP servers](docs/mcp-servers.md)

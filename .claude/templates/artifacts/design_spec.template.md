@@ -3,9 +3,8 @@
 <!--
 Visual/UI Design Specification
 Filename: artifacts/design_spec_[component].md
-Owner: UI/UX Designer (/ui-ux-designer)
-Handoff to: Engineering (implementation), /code-check for accessibility review
-Related Skills: ui-ux-designer
+Owner: whoever designs the interface
+Handoff to: Engineering (implementation)
 
 Design Principles:
 - Mobile-first responsive design

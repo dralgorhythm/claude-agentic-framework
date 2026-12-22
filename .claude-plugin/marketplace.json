@@ -8,9 +8,9 @@
     {
       "name": "agentic-framework",
       "source": "./",
-      "description": "Swarm orchestration workflows, curated knowledge skills, tiered worker agents, and fail-soft guardrail hooks.",
+      "description": "Quality gates and guardrail hooks, tiered worker agents, and a small set of eval-gated skills.",
       "category": "productivity",
-      "tags": ["workflow", "swarm", "skills", "hooks"]
+      "tags": ["workflow", "quality-gates", "skills", "hooks"]
     }
   ]
 }

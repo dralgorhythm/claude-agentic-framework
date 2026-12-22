@@ -91,7 +91,7 @@ Application happens only after the user approves the plan — either by manually
 ## Handoffs
 
 - To `review-steering`: Propose: Steer delegates `REVIEW.md`/`CLAUDE.md` drafting to its workflow
-- To `/swarm-plan`: when detection reveals structural work beyond a config fill (e.g. a full framework migration)
+- To plan mode (`/plan`): when detection reveals structural work beyond a config fill (e.g. a full framework migration)
 - From first install: `docs/customization.md`'s "Configure Your Tech Stack" step points here once the repo has a detectable stack
 
 $ARGUMENTS

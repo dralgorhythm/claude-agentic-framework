@@ -1,0 +1,16 @@
+name: Live check against the latest Claude Code
+on:
+  schedule: [{cron: "23 14 * * 1"}]
+  workflow_dispatch:
+  pull_request:
+    paths: [".claude/hooks/**", ".claude/settings.json", "scripts/live-check/**", "scripts/fixtures/**", ".github/workflows/live-check.yml"]
+permissions: {contents: read}
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      # Unpinned on purpose: the point is to notice when a new release breaks us.
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - run: scripts/live-check/run.sh

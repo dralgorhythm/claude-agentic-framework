@@ -1,12 +1,5 @@
 {
   "mcpServers": {
-    "sequential-thinking": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ]
-    },
     "chrome-devtools": {
       "command": "npx",
       "args": [
@@ -14,10 +7,14 @@
         "chrome-devtools-mcp"
       ]
     },
-    "filesystem": {                                                  
-      "command": "npx",                                              
-      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."] 
-    },                                                  
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ]
+    },
     "context7": {
       "command": "npx",
       "args": [

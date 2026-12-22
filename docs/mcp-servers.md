@@ -4,11 +4,6 @@ Model Context Protocol servers extend Claude's capabilities. The framework inclu
 
 ## Included Servers
 
-### Sequential Thinking
-Structured workspace for multi-step reasoning. Makes Claude's thought process visible and auditable.
-
-**Best for:** Architecture decisions, debugging complex issues, planning
-
 ### Chrome DevTools
 Browser automation with deep debugging — performance traces, network inspection, console access.
 
