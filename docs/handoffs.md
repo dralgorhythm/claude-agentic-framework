@@ -8,7 +8,7 @@ Hand over a file, not a chat. Plans, ADRs and specs live in `./artifacts/`; name
 
 ## Worker Completion
 
-Every worker or session MUST follow the "Landing the Plane" protocol in `AGENTS.md`. The critical requirement: work is NOT complete until `git push` succeeds.
+Every worker or session follows the "Landing the Plane" protocol in `AGENTS.md`. A worker in its own worktree commits and reports; everyone else pushes.
 
 ## Session Handoffs
 

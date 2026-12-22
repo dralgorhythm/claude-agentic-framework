@@ -30,8 +30,9 @@ The script prompts before overwriting any existing files. To pull in framework u
 **After install:**
 
 1. **Edit `CLAUDE.md`** — Add your build/test commands and project context
-2. **Edit `.claude/rules/tech-strategy.md`** — Configure your tech stack (this is required — the framework enforces whatever you put here)
-3. Start Claude Code and try: `/tailor detect`
+2. **Read `.claude/rules/house.md`** — It is opinionated on purpose. Delete the lines you disagree with
+3. **Edit `.claude/rules/tech-strategy.md`** — Configure your tech stack (this is required — the framework enforces whatever you put here)
+4. Start Claude Code and try: `/tailor detect`
 
 ### (b) Plugin install — skills, agents, and hooks only
 
@@ -46,7 +47,7 @@ This gets you the skills, the four worker agents, and the guardrail hooks, wired
 
 - **Skills are namespaced.** Invoke them as `/agentic-framework:tailor` and so on, not the bare `/tailor` names used in the raw drop-in.
 - **No `.claude/settings.json` permission rules ship with the plugin.** The `permissions.deny` guards for secrets, `.env*`, and other sensitive paths are repo-level configuration — a plugin install will not add them to your project. You get the hooks that warn/guard, but not the deny-layer enforcement described above.
-- **No `.claude/rules/` ship with the plugin.** `tech-strategy.md`, `security.md`, `core-directives.md`, `agent-constraints.md`, and `code-quality.md` are repo-level files, not plugin content — they won't appear in your project via plugin install.
+- **No `.claude/rules/` ship with the plugin.** `house.md`, `tech-strategy.md` and `security.md` are repo-level files, not plugin content — they won't appear in your project via plugin install.
 - **Plugin agents ignore `permissionMode` frontmatter.** Any per-agent permission mode set in an agent's frontmatter is not honored when the agent is loaded as a plugin agent.
 
 If you need the full guardrail set (deny rules, rules directory, settings.json), use the raw drop-in instead — the plugin path trades completeness for a faster, in-session install.

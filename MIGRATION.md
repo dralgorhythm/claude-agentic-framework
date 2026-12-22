@@ -355,6 +355,7 @@ v6 removes what Claude Code now does itself. The gates, permission rules, stack 
 | Sequential Thinking MCP server | Nothing. The model's own thinking covers it |
 | File locks | One owner per file, and a worktree per builder |
 | `post-tool-use-tracker.sh` | `git status`, `git diff` |
+| Rules `code-quality.md`, `core-directives.md`, `debugging-protocol.md`, `agent-constraints.md` | `house.md`. Delete the lines you disagree with |
 
 ### Steps
 
@@ -370,11 +371,14 @@ v6 removes what Claude Code now does itself. The gates, permission rules, stack 
   rm -rf skills/{architect,builder,qa-engineer,security-auditor,ui-ux-designer} \
     skills/{code-check,swarm-plan,swarm-execute,swarm-review,swarm-research} \
     skills/operations/swarm-coordination agents/worker-research.md \
+    rules/{code-quality,core-directives,debugging-protocol,agent-constraints}.md \
     hooks/post-tool-use-tracker.sh hooks/.locks hooks/.file-tracker.log
   ```
 
   In `settings.json`, remove the `post-tool-use-tracker.sh` hook entry, or every edit reports a missing script.
 
-Either way, search your own docs, prompts and CI for the removed names.
+  Copy `CLAUDE.md`'s `@AGENTS.md` line into yours. Without it Claude Code does not read `AGENTS.md`.
+
+Either way, if you have a `REVIEW.md`, regenerate it: its `rules-hash` now covers `house.md` and `security.md`. Then search your own docs, prompts and CI for the removed names.
 
 To keep a removed skill, copy its folder from the `v5.0.0` tag into your project.

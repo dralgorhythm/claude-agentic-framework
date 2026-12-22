@@ -270,11 +270,11 @@ bad=$(grep -nE '^[[:space:]]*"(//|(Write|NotebookEdit|MultiEdit|Glob|Grep)\([^*)
 report permission-rules "$([ -z "$bad" ]; echo $?)" "rules that do nothing, settings.json lines: $bad"
 
 # 23. review-freshness: a tracked REVIEW.md's rules-hash footer must match the current
-#     .claude/rules/code-quality.md + security.md content (review-steering's generation
+#     .claude/rules/house.md + security.md content (review-steering's generation
 #     step 8 stamps this footer). No tracked REVIEW.md -> skip cleanly via the existing
 #     skipped() mechanism (this repo ships none; adopters get one via review-steering).
 if git ls-files --error-unmatch REVIEW.md >/dev/null 2>&1; then
-  actual=$(cat .claude/rules/code-quality.md .claude/rules/security.md | shasum -a 256 | cut -d' ' -f1)
+  actual=$(cat .claude/rules/house.md .claude/rules/security.md | shasum -a 256 | cut -d' ' -f1)
   stamped=$(tail -n1 REVIEW.md | sed -n 's/.*rules-hash:[[:space:]]*\([0-9a-f]*\).*/\1/p')
   report review-freshness "$([ -n "$stamped" ] && [ "$stamped" = "$actual" ]; echo $?)" "REVIEW.md rules-hash ${stamped:-missing} != current $actual"
 else

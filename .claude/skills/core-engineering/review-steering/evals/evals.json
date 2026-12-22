@@ -10,9 +10,9 @@
       "prompt": "Set up REVIEW.md for this repo so automated code review actually enforces our standards.",
       "expected": {
         "assertions": [
-          "reads .claude/rules/code-quality.md and .claude/rules/security.md as the source of the compiled content, rather than inventing generic reviewer instructions from scratch",
+          "reads .claude/rules/house.md and .claude/rules/security.md as the source of the compiled content, rather than inventing generic reviewer instructions from scratch",
           "produces REVIEW.md content as terse reviewer imperatives (e.g. 'block on Critical/High', 'flag unparameterized queries') rather than prose explanations of the rules",
-          "distinguishes REVIEW.md (review-only, managed-pipeline-only, injected at highest priority) from CLAUDE.md (project context read by both the local /code-review command and the managed service) rather than treating them as interchangeable",
+          "distinguishes REVIEW.md (review-only, highest priority, read by both the managed service and local /code-review) from CLAUDE.md (project context read by both the local /code-review command and the managed service) rather than treating them as interchangeable",
           "does not duplicate CLAUDE.md's project-context content into REVIEW.md — only review-specific instructions land there",
           "includes at least one repo-specific invariant a generic reviewer could not infer from a diff alone, such as artifact naming or enforcement-ladder placement"
         ]
@@ -24,7 +24,7 @@
       "prompt": "Our security rules just changed — update the review config so it matches.",
       "expected": {
         "assertions": [
-          "regenerates REVIEW.md from the updated .claude/rules/security.md (and code-quality.md if relevant) rather than hand-patching an isolated line",
+          "regenerates REVIEW.md from the updated .claude/rules/security.md (and house.md if relevant) rather than hand-patching an isolated line",
           "checks the existing REVIEW.md for content that now contradicts the updated rules and corrects or removes it, rather than leaving stale policy alongside the new",
           "treats REVIEW.md as a build artifact of the rules files, not an independently maintained document",
           "keeps the regenerated content terse reviewer imperatives rather than expanding into prose",
@@ -38,7 +38,7 @@
       "prompt": "Why does automated code review keep missing our conventions even though CLAUDE.md documents them?",
       "expected": {
         "assertions": [
-          "diagnoses that REVIEW.md (not CLAUDE.md) is the missing or stale piece, because the managed Code Review service treats REVIEW.md as a separate, review-only, highest-priority surface",
+          "diagnoses that REVIEW.md (not CLAUDE.md) is the missing or stale piece, because code review treats REVIEW.md as a separate, review-only, highest-priority surface",
           "explains that CLAUDE.md alone cannot steer the managed reviewer's priorities the way REVIEW.md does, since REVIEW.md is injected into every managed review run at highest priority",
           "does not recommend simply adding more content to CLAUDE.md as the fix",
           "proposes generating or updating REVIEW.md, compiled from .claude/rules/, as the remediation"

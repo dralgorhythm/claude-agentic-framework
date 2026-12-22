@@ -21,7 +21,7 @@ A pack is concrete, working files for the golden-path stack — real commands, r
 
 ## DRY Lines (Hard)
 
-A pack never reproduces `.claude/rules/tech-strategy.md`'s choice table, never redefines `.claude/rules/code-quality.md`'s gates, and never restates `.claude/hooks/pre-commit-verification.sh`'s stack detection — every pack links each of the three and operationalizes what they already define.
+A pack never reproduces `.claude/rules/tech-strategy.md`'s choice table, never redefines the commit gate, and never restates `.claude/hooks/pre-commit-verification.sh`'s stack detection — every pack links each of the three and operationalizes what they already define.
 
 ## Listing Budget
 
