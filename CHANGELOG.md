@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Add entries under Breaking / Added / Changed / Deprecated / Removed / Fixed / Security. scripts/release.sh stamps this section with a version and date at release time. -->
 
+## [5.0.1] - 2026-12-22
+
 ### Fixed
 
 - `pre-commit-verification.sh` never blocked a commit on current Claude Code: its output lacked `hookEventName`, so Claude Code discarded every deny and ask. Reproduced and fixed against 2.1.355. **After updating, commits with failing gates are refused**; `CLAUDE_SKIP_GATE_HOOK=1` still turns the gate off. `hook.template.sh` taught the same mistake and is corrected
