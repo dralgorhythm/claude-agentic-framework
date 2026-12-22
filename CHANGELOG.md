@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Add entries under Breaking / Added / Changed / Deprecated / Removed / Fixed / Security. scripts/release.sh stamps this section with a version and date at release time. -->
 
+### Changed
+
+- Swarm worker count: 8 is now a default, not a limit, and the token/wave ceiling is opt-in. Trading spend for time is the user's call
+- Sync: `land-the-plane`, `AGENTS.md` Mode B and `swarm-coordination` merge instead of rebasing pushed branches
+- Follow-up work is proposed in the handoff; tracker issues are created only when the user or the repo's workflow asks
+
+### Fixed
+
+- `swarm-plan` handed off to `/execute`, which does not exist; it now names `/swarm-execute`
+- README described `/swarm-review` as five reviewers run 2-3 times; it now matches the skill's risk-tier routing and six perspectives
+
 ## [5.0.0] - 2026-07-24
 
 ### Added

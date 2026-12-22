@@ -119,15 +119,15 @@ If quality gates fail: stash changes, mark the task as blocked via `TaskUpdate`,
 
 - Launch multiple explorers for broad searches
 - Use worker-architect for decisions, worker-builder for execution
-- Parallelize independent tasks (max 8 concurrent workers)
-- For large dispatch batches, declare a token/wave ceiling up front — see `swarm-coordination`'s Budget & Waves section
+- Parallelize independent tasks (8 concurrent workers is the default; go wider when the user asks for speed)
+- If the user set a token/wave ceiling, honor it — see `swarm-coordination`'s Budget & Waves section
 - Keep worker prompts under 500 tokens for fast startup
 
 ## Constraints
 
 - NO closing tasks without passing quality gates
 - NO leaving work uncommitted locally
-- NO exceeding 8 parallel workers
+- NO two parallel workers editing the same files
 - NO skipping git push step
 - NO exposing secrets in error messages or comments
 - ALWAYS update task status in real-time via `TaskUpdate`

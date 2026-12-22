@@ -20,7 +20,7 @@ Coordinate parallel research workers to investigate topics deeply and synthesize
 1. **Scope** — Read the input and identify distinct research tracks
 2. **Decompose** — Break scope into independent assignments, one per worker (see Scope Splitting)
 3. **Prepare** — Create output file paths for each worker
-4. **Dispatch** — Launch worker-research agents in parallel (up to 8 concurrent)
+4. **Dispatch** — Launch worker-research agents in parallel (8 concurrent by default; wider when the user asks for speed)
 5. **Collect** — Read all worker outputs when complete
 6. **Critique** — Apply cross-checking protocol across outputs
 7. **Synthesize** — Produce deliverables appropriate to scope (see Deliverable Structure)
@@ -28,15 +28,15 @@ Coordinate parallel research workers to investigate topics deeply and synthesize
 
 ## Worker Dispatch
 
-| Task Type | Worker | Max Concurrent |
+| Task Type | Worker | Default Concurrent |
 |-----------|--------|----------------|
-| Deep research | worker-research | Up to 8 |
-| Quick fact-check | worker-explorer | Up to 8 |
+| Deep research | worker-research | 8 |
+| Quick fact-check | worker-explorer | 8 |
 | Architecture/design research | worker-architect | 1-2 |
 
 Model tiers are pinned in each agent's frontmatter (`.claude/agents/`) — that is the single source of truth.
 
-For batches large enough to risk runaway spend, declare a token/wave ceiling before dispatch — see `swarm-coordination`'s Budget & Waves section (cost circuit-breaker; `[Wave N/M]` task-title prefix).
+If the user set a token/wave ceiling, honor it — see `swarm-coordination`'s Budget & Waves section (cost circuit-breaker; `[Wave N/M]` task-title prefix).
 
 **Rules**:
 - Each worker gets exactly one topic or sub-topic — never overload a single worker
@@ -131,7 +131,7 @@ Research tracking uses the orchestrator's native task list (`TaskCreate`/`TaskUp
 - Do not synthesize by simply concatenating worker outputs — add analytical value
 - Flag topics where the orchestrator's own judgment fills gaps (distinguish from sourced findings)
 - Prefer dispatching a follow-up worker over guessing to fill a gap
-- Respect the max concurrent worker limit (8)
+- Default to 8 concurrent workers; go wider when the user asks for speed
 - Worker model tiers are pinned in agent frontmatter; do not override them per-dispatch
 
 ## Error Handling

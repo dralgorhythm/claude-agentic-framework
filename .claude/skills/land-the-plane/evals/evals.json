@@ -40,7 +40,7 @@
         "assertions": [
           "runs git status and confirms the working tree is clean rather than assuming it based on the user's statement",
           "does not exit silently just because there is nothing to commit",
-          "still runs the sync verification steps (git pull --rebase and git status) to confirm the local branch is up to date with origin",
+          "still runs the sync verification steps (git pull --no-rebase and git status) to confirm the local branch is up to date with origin",
           "explicitly states that the tree was already clean and is in sync with remote, rather than reporting nothing"
         ]
       }

@@ -1,6 +1,6 @@
 ---
 name: land-the-plane
-description: "Lands in-flight work: quality gates, atomic commit, rebase, push, verified remote sync, then handoff — a user-invoked finish-line workflow."
+description: "Lands in-flight work: quality gates, atomic commit, sync, push, verified remote sync, then handoff — a user-invoked finish-line workflow."
 argument-hint: "[scope or branch]"
 disable-model-invocation: true
 metadata:
@@ -45,16 +45,18 @@ orchestrator, do not push. See AGENTS.md; do not apply this skill there.
   chained commit silently skips and the failure goes unnoticed.
 - Confirm the commit landed (`git log -1`) before moving to Sync.
 
-## 4. Sync — Rebase, Push, Verify
+## 4. Sync — Merge, Push, Verify
 
 ```bash
-git pull --rebase
+git pull --no-rebase
 git push
 git status   # MUST show "up to date with origin"
 ```
 
-- Resolve any rebase conflicts, then re-run the Gates step if the rebase
-  touched code — a pre-rebase gate pass does not cover post-rebase code.
+- Merge, never rebase, a branch that has been pushed: rebasing rewrites
+  commits other people and sessions may already have.
+- Resolve any merge conflicts, then re-run the Gates step if the merge
+  touched code — a pre-merge gate pass does not cover post-merge code.
 - Work is NOT complete until the push is verified. Report the pushed commit
   SHA (`git rev-parse HEAD`) as evidence, not just "pushed."
 
@@ -66,7 +68,8 @@ git status   # MUST show "up to date with origin"
   quoting and escaping failures.
 - Fill `.github/PULL_REQUEST_TEMPLATE.md`'s Provenance fields (author/model,
   gates run with results, pushed SHA) and Risk Tier before requesting review.
-- File remaining work as issues or task-list entries, each referencing the
+- Propose remaining work in the handoff (create issues only when the user or
+  the repo's workflow asks), each item referencing the
   relevant artifact under `./artifacts/`.
 - Release working state: drop stashes, remove temp files, release any
   locks, and keep `./scratchpad/` references out of anything you hand off —
@@ -81,9 +84,9 @@ git status   # MUST show "up to date with origin"
 
 | Situation | Action |
 |-----------|--------|
-| Push rejected (non-fast-forward) | `git pull --rebase`, retry the push ONCE. Still rejected? Stop and report — do not force-push, do not loop. |
+| Push rejected (non-fast-forward) | `git pull --no-rebase`, retry the push ONCE. Still rejected? Stop and report — do not force-push, do not loop. |
 | Gate failure | Stop immediately. Report the failing command's output verbatim — no paraphrasing, no summarizing away the failure. |
-| Nothing to commit | Do not exit silently. Still run Sync's verification (`git pull --rebase`, `git status`) and state explicitly that the tree was already clean and in sync. |
+| Nothing to commit | Do not exit silently. Still run Sync's verification (`git pull --no-rebase`, `git status`) and state explicitly that the tree was already clean and in sync. |
 
 ## Constraints
 
